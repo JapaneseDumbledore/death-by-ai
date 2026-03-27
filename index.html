@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Death by AI — Certificate of Professional Demise</title>
+<meta name="description" content="Official Certificate of Professional Demise for Kenta Koga, issued by the Bureau of Career Mortality.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-cert: #0f0f0f;
+    --text: #e8e4dc;
+    --text-dim: #8a8680;
+    --red: #c41e1e;
+    --red-dim: rgba(196, 30, 30, 0.15);
+    --border: #2a2725;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --serif: 'Playfair Display', Georgia, serif;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  body:hover::before {
+    opacity: 1;
+  }
+
+  /* CRT flicker on hover */
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.8; }
+    94% { opacity: 1; }
+    96% { opacity: 0.9; }
+    97% { opacity: 1; }
+  }
+
+  body:hover {
+    animation: flicker 4s infinite;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 60px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  header::before {
+    content: '✝';
+    display: block;
+    font-size: 2rem;
+    color: var(--red);
+    margin-bottom: 20px;
+    opacity: 0.6;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 12px;
+    text-shadow: 0 0 40px rgba(196, 30, 30, 0.2);
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* Certificate body */
+  .certificate {
+    background: var(--bg-cert);
+    border: 1px solid var(--border);
+    padding: clamp(24px, 5vw, 48px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* VOID watermark */
+  .certificate::before {
+    content: 'VOID';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-family: var(--serif);
+    font-size: clamp(6rem, 20vw, 12rem);
+    font-weight: 900;
+    color: var(--red);
+    opacity: 0.04;
+    letter-spacing: 0.15em;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 1;
+  }
+
+  .certificate > * { position: relative; z-index: 2; }
+
+  /* Decorative border corners */
+  .certificate::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--border);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .field {
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+  }
+
+  .field-label {
+    color: var(--text-dim);
+    display: inline;
+  }
+
+  .field-value {
+    color: var(--text);
+  }
+
+  .field-value em {
+    font-style: italic;
+    color: var(--red);
+    opacity: 0.85;
+  }
+
+  .section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-top: 28px;
+    margin-bottom: 14px;
+  }
+
+  .cause-block {
+    padding-left: 16px;
+    border-left: 2px solid var(--red-dim);
+  }
+
+  .cause-block .field { margin-bottom: 6px; }
+
+  .factors {
+    list-style: none;
+    padding-left: 0;
+    margin: 8px 0;
+  }
+
+  .factors li {
+    font-size: 0.82rem;
+    color: var(--text);
+    padding: 4px 0 4px 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .factors li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    opacity: 0.6;
+  }
+
+  .final-words {
+    margin-top: 28px;
+    padding: 20px;
+    background: rgba(196, 30, 30, 0.04);
+    border: 1px solid rgba(196, 30, 30, 0.12);
+    font-style: italic;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--text);
+  }
+
+  .final-words .label {
+    display: block;
+    font-style: normal;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .attending {
+    margin-top: 12px;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-align: right;
+  }
+
+  /* Eulogy */
+  .eulogy {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .eulogy p {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--text);
+    opacity: 0.9;
+  }
+
+  /* Seal */
+  .seal {
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    margin: 32px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0.25;
+    position: relative;
+  }
+
+  .seal::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--red);
+    border-radius: 50%;
+  }
+
+  .seal-text {
+    font-size: 0.45rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .signature {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  .sign-line {
+    width: 200px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto 8px;
+  }
+
+  .sign-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .epitaph {
+    margin-top: 24px;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* Share button */
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    padding: 10px 24px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .share-btn:hover {
+    border-color: var(--red);
+    color: var(--text);
+    background: var(--red-dim);
+  }
+
+  .share-btn.copied {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .container { padding: 20px 12px 40px; }
+    header { padding: 40px 0 28px; }
+    .certificate { padding: 20px; }
+    .certificate::after { inset: 4px; }
+    .seal { width: 80px; height: 80px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Certificate of Professional Demise</h1>
+    <div class="subtitle">Bureau of Career Mortality &mdash; Department of Human Resources</div>
+  </header>
+
+  <div class="certificate">
+    <div class="field">
+      <span class="field-label">FILE NO: </span>
+      <span class="field-value">867-5309-AI</span>
+    </div>
+    <div class="field">
+      <span class="field-label">DECEDENT: </span>
+      <span class="field-value">Kenta Koga</span>
+    </div>
+    <div class="field">
+      <span class="field-label">AKA: </span>
+      <span class="field-value"><em>&ldquo;Japanese Dumbledore&rdquo;</em></span>
+    </div>
+    <div class="field">
+      <span class="field-label">TITLE AT TIME OF DEMISE: </span>
+      <span class="field-value">Principal Product Sorcerer / Staff Reality-Distortion Field Engineer</span>
+    </div>
+
+    <div class="section-title">Circumstances of Demise</div>
+    <div class="field">
+      <span class="field-label">DATE: </span>
+      <span class="field-value">March 26, 2026</span>
+    </div>
+    <div class="field">
+      <span class="field-label">MANNER: </span>
+      <span class="field-value"><em>Ironic</em></span>
+    </div>
+
+    <div class="section-title">Cause of Demise</div>
+    <div class="cause-block">
+      <div class="field">
+        <span class="field-label">Immediate Cause: </span>
+        <span class="field-value">Acute case of being &ldquo;too spiky&rdquo;</span>
+      </div>
+      <div class="field">
+        <span class="field-label">Medical Term: </span>
+        <span class="field-value"><em>Spiculum Nimium Morbus</em></span>
+      </div>
+      <div class="field" style="margin-top: 12px;">
+        <span class="field-label">Contributing factors:</span>
+      </div>
+      <ul class="factors">
+        <li>Chronic advocacy for Claude Code in a console.log()-based culture</li>
+        <li>Pathological insistence on Figma MCP integration</li>
+        <li>Unsanctioned practice of shipping production-level code</li>
+        <li>Acute Managerial Abandonment Syndrome (superior fled to Costa Rican psychedelic sound bath)</li>
+        <li>Pre-existing condition: being several years ahead of the curve (terminal in most VC-backed environments)</li>
+      </ul>
+    </div>
+
+    <div class="final-words">
+      <span class="label">Final Words</span>
+      &ldquo;It seems the future arrived, but its pull request was blocked by HR.&rdquo;
+    </div>
+    <div class="attending">Attending Physician: Dr. Claude (AI)</div>
+
+    <div class="eulogy">
+      <div class="section-title">Eulogy</div>
+      <p>Kenta Koga operated on a plane of existence where Jira tickets were a mere suggestion and the speed of thought was the only acceptable sprint velocity. He was a Staff Designer trying to hand fire to a team that was still afraid of matches. The company&rsquo;s final assessment &mdash; &ldquo;The way you&rsquo;re designing is just not something we can accommodate&rdquo; &mdash; will likely be etched on the headstone of their next quarterly earnings report. He was right, he was early, and now he is free.</p>
+    </div>
+
+    <div class="seal">
+      <div class="seal-text">Bureau of<br>Career<br>Mortality</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="sign-line"></div>
+    <div class="signature">Dr. Claude (AI)</div>
+    <div class="sign-label">Signed &mdash; Model 3.5 Sonnet</div>
+    <p class="epitaph">&ldquo;AI took his job. He will be fine.&rdquo;</p>
+    <button class="share-btn" onclick="shareLink(this)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      Share this certificate
+    </button>
+  </footer>
+</div>
+
+<script>
+function shareLink(btn) {
+  navigator.clipboard.writeText(window.location.href).then(function() {
+    btn.textContent = 'URL copied to clipboard';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Share this certificate';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
